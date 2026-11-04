@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Yuna Jang Portfolio</title>
-<meta name="description" content="장유나 포트폴리오 — GRAP, 이음터, We-eat, 노이즈 캔슬링 멘탈모델">
+<meta name="description" content="장유나 포트폴리오 — GRAP, 이음터, We-eat, Drive my sound">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600&family=Noto+Sans+KR:wght@300;400;600;700&display=swap">
@@ -87,18 +87,18 @@
 <header class="bar">
   <div class="wrap">
     <a class="mark" href="#top">Yuna Jang</a>
-    <nav aria-label="프로젝트"><a href="#grap">grap</a><a href="#eumteo">이음터</a><a href="#weeat">We-eat</a><a href="#noise">NC 멘탈모델</a></nav>
+    <nav aria-label="프로젝트"><a href="#grap">grap</a><a href="#eumteo">이음터</a><a href="#weeat">We-eat</a><a href="#pv5">Drive my sound</a></nav>
   </div>
 </header>
 
 <main id="top">
   <section class="hero wrap" aria-label="소개">
     <h1><span class="sr-only">Jang Yuna Portfolio</span><span id="typed" aria-hidden="true"></span><span class="caret" aria-hidden="true"></span></h1>
-    <p class="tag">일상의 흐름 속에서 새로운 가치를 찾는 디자이너</p>
+    <p class="tag">일상의 흐름 속에서 새로운 가치를 찾는 서비스 기획자</p>
 
     <div class="panels">
       <div class="glass panel howpanel">
-        <div class="tabrow"><span class="pill">H</span><span class="tablabel">How I Design..</span></div>
+        <div class="tabrow"><span class="pill">H</span><span class="tablabel">How I Plan..</span></div>
         <div class="steps" role="list">
           <div class="step" role="listitem"><div><h3><b>01</b>Observation</h3><p>일상의 흐름을 관찰하고 문제점을 찾습니다.</p></div>
             <svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="20" cy="20" r="13"/><path d="M30 30l13 13"/></svg></div>
@@ -116,7 +116,7 @@
           <span class="blob" aria-hidden="true"><i></i></span>
           <h2>삶을 관찰하는 것을 좋아하는 사람</h2>
           <p class="lead">저마다의 모양을 가진 사람들의 일상을 지켜보는 것을 좋아합니다.</p>
-          <p>가지각색의 형태 속에서 공통점과 다른 점을 찾고 그들의 삶을 이해해 보는 과정이 즐겁습니다. 그 형태에 긍정적인 흔적을 남기는 디자인을 하고 싶습니다.</p>
+          <p>가지각색의 형태 속에서 공통점과 다른 점을 찾고 그들의 삶을 이해해 보는 과정이 즐겁습니다. 그 형태에 긍정적인 흔적을 남기는 서비스를 기획하고 싶습니다.</p>
         </div>
       </div>
     </div>
@@ -149,13 +149,17 @@ window.SITE = {
   aiLightbox: true,  // '크게 보기'에서도 AI 활용 과정 보기
   groups: [
     { title: "UX / Service", projects: ["grap", "eumteo"] },
-    { title: "AI 활용 능력", projects: ["weeat", "noise"] }
+    { title: "AI 활용 능력", projects: ["weeat", "pv5"] }
   ]
 };
 // 지원용에서만 바꾸는 내용 (projects.js 원본·전체 버전에는 영향 없음)
 (function(){
   var grap=PORTFOLIO.projects.filter(function(p){return p.id==='grap'})[0];
   grap.title='grap';
+  // PV5: 프로젝트명 변경 + 회사명(Kia/기아) → '모빌리티 회사'
+  var pv5=PORTFOLIO.projects.filter(function(p){return p.id==='pv5'})[0];
+  (function anon(o){for(var k in o){if(typeof o[k]==='string')o[k]=o[k].replace(/Kia|기아/g,'모빌리티 회사');else if(o[k]&&typeof o[k]==='object')anon(o[k])}})(pv5);
+  pv5.title='Drive my sound';
   // grap 현장 사진 (슬라이드 박스 상단 'DC' 탭)
   grap.dc=[
     ["img:slides/grap-dc1","전 국회의원, 현 용산소방서 소방관 '오영환' 인터뷰 현장"]
@@ -310,125 +314,6 @@ window.SITE = {
       tools:["AI 정합도 검사관","Excel"]
     }]
   }};
-
-  // AI 활용 능력 — 인터뷰 데이터 관리 (노이즈캔슬링_멘탈모델.xlsx 를 슬라이드로 정리, slides/noise-N)
-  var N=function(k){return "img:slides/noise-"+k};
-  PORTFOLIO.projects.push({
-    id:"noise", track:"ux", color:"#a8d8ff",
-    title:"노이즈 캔슬링 멘탈모델",
-    label:"Interview Data Management",
-    period:"2026.09 –",
-    sub:"인터뷰가 늘어나도 관리할 수 있도록 AI로 발화를 쪼개 분류·집계한 리서치 데이터베이스",
-    sum:"노이즈 캔슬링을 습관처럼 켜 두다 '놓치고 있는 주변 소리'에 의문이 생겨 탐색 인터뷰를 진행했습니다. 인터뷰 전사를 AI로 발화 단위로 쪼개 행동·생각·감정으로 태깅하고, 비슷하거나 중복된 발화를 타워로 묶어 유형별로 분류했습니다. 인터뷰가 늘어나도 행만 추가하면 참여자 수·근거 수가 수식으로 자동 집계되도록 설계해, 반복되는 문제를 빠르게 찾고 모든 인사이트를 원문 발화까지 역추적할 수 있게 관리했습니다.",
-    meta:[
-      {k:"PERIOD",v:"2026.09 –"},
-      {k:"TYPE",v:["개인 탐색 리서치","사용자 인터뷰 + 자기관찰"]},
-      {k:"DATA",v:["원자 데이터 73 · 타워 37","멘탈 스페이스 8 · 인사이트 7"]},
-      {k:"AI TOOLS",v:"생성형 AI, Excel",
-        ai:{
-          kicker:"AI 활용 요약",
-          title:"인터뷰 전사를 AI로 구조화해 검증 가능한 데이터베이스로",
-          list:[
-            "① 추출 — 인터뷰 전사에서 발화를 뽑아 행동·생각·감정·사실로 태깅, 타임스탬프·원문 근거 함께 기록",
-            "② 묶기 — 표현만 다른 유사·중복 발화를 37개 타워(행동 단위)로 병합",
-            "③ 분류·집계 — 8개 멘탈 스페이스로 유형화, 참여자 수·근거 수는 수식으로 자동 집계",
-            "④ 해석 — 인사이트마다 근거 타워 ID를 연결하고, 데이터 공백은 다음 리서치 질문으로 정리",
-            "확장 — 인터뷰가 늘어나도 행 추가 + 타워 ID 지정만으로 집계·비교가 자동 갱신되는 구조"
-          ],
-          tools:["생성형 AI","Excel"]
-        }}
-    ],
-    slides:[
-      [N(1),"표지 — 노이즈 캔슬링 사용 습관과 주변 인지, 멘탈모델"],
-      [N(2),"Data Pipeline — 흩어진 인터뷰를 4단계로 구조화, 인터뷰가 늘어나도 같은 흐름으로 누적"],
-      [N(3),"① 추출 — 발화 하나 = 데이터 한 줄, 원문 근거와 함께"],
-      [N(4),"② 묶기 · ③ 분류 — 37개 타워를 8개 멘탈 스페이스로"],
-      [N(5),"집계 — 인터뷰가 늘어도 자동 집계, 모든 참여자에게서 반복된 타워"],
-      [N(6),"참여자 비교 — 같은 기기, 다른 멘탈모델"],
-      [N(7),"④ 해석 — 근거 타워와 연결된 인사이트 · 기회 영역 · 다음 리서치 질문"]
-    ],
-    ai:{spots:{}}
-  });
-  var ns=PORTFOLIO.projects[PORTFOLIO.projects.length-1].ai.spots;
-  ns[N(1)]=[{
-    x:120,y:662,w:1240,h:151,
-    kicker:"AI 데이터 관리 요약",
-    title:"인터뷰 → 발화 데이터 → 타워 → 유형, 늘어나도 그대로 확장",
-    body:"녹취 전사를 그대로 읽으며 메모하는 대신, AI로 발화 단위 데이터를 만들고 분류·집계까지 한 파일에서 관리했습니다. 덕분에 정리 시간을 줄이고 '무엇이 반복되는가'를 찾는 데 집중할 수 있었습니다.",
-    tools:["생성형 AI","Excel"]
-  }];
-  ns[N(2)]=[{
-    x:439,y:324,w:1409,h:300,
-    kicker:"① ~ ④ AI 활용 흐름",
-    title:"정성 데이터를 정량적으로 다룰 수 있게 단계별로 구조화",
-    list:[
-      "① 추출 — AI가 전사에서 발화를 뽑고 유형(행동·생각·감정·사실)을 태깅",
-      "② 묶기 — 같은 행동을 다르게 말한 발화를 하나의 타워로 병합해 중복 제거",
-      "③ 분류 — 타워를 상위 멘탈 스페이스로 묶어 유형별로 관리",
-      "④ 해석 — 반복 빈도와 근거를 바탕으로 인사이트·기회 영역 도출"
-    ],
-    tools:["생성형 AI"]
-  },{
-    x:72,y:694,w:1776,h:93,
-    kicker:"데이터베이스 설계",
-    title:"6개 시트를 타워 ID 하나로 연결",
-    body:"개요·타워뷰·표·원자데이터·참여자 비교·인사이트 시트가 모두 타워 ID(T01~T37)로 이어져, 인사이트에서 타워로, 타워에서 원문 발화로 바로 따라 내려갈 수 있습니다.",
-    tools:["Excel"]
-  },{
-    x:72,y:807,w:1776,h:78,
-    kicker:"확장성",
-    title:"인터뷰가 늘어나도 같은 방식으로 관리",
-    body:"새 인터뷰는 원자데이터 시트에 같은 형식으로 행을 추가하고 타워 ID만 지정하면 됩니다. 참여자 수·근거 수·타워뷰는 수식으로 자동 갱신되고, 참여자 비교에는 열만 추가하면 돼 인터뷰 규모가 커져도 정리 방식이 흔들리지 않습니다.",
-    tools:["Excel","생성형 AI"]
-  }];
-  ns[N(3)]=[{
-    x:72,y:284,w:1776,h:692,
-    kicker:"① 추출 · 유형 태깅",
-    title:"발화마다 참여자·시간·원문 근거를 함께 기록",
-    body:"AI로 인터뷰 전사에서 발화 73개를 추출해 행동 23 · 생각 26 · 감정 21 · 사실 3으로 태깅했습니다. 요지만 남기면 해석이 왜곡될 수 있어, 타임스탬프와 전사 원문을 함께 남겨 언제든 원문으로 검증할 수 있게 했습니다.",
-    note:"연구자 자기관찰(10개)은 별도로 표기해 참여자 집계에서 제외했습니다.",
-    tools:["생성형 AI","Excel"]
-  }];
-  ns[N(4)]=[{
-    x:40,y:247,w:1841,h:727,
-    kicker:"② 묶기 · ③ 분류",
-    title:"유사·중복 발화를 타워로 묶고 8개 유형으로 분류",
-    body:"'지하철 소음 차단', '아무것도 안 틀고 NC만 켜기'처럼 참여자마다 표현은 달라도 같은 행동인 발화를 하나의 타워로 병합했습니다. 37개 타워를 착용 습관화·소리 통제·필요한 소리 확보·신체 불편 등 8개 멘탈 스페이스로 분류하고, 참여자가 많을수록 진하게 표시해 반복되는 패턴이 한눈에 보이게 했습니다.",
-    tools:["생성형 AI"]
-  }];
-  ns[N(5)]=[{
-    x:72,y:284,w:1027,h:609,
-    kicker:"집계",
-    title:"참여자 수·근거 수를 수식으로 자동 집계",
-    body:"타워마다 어떤 참여자에게서 확인됐는지 ●로 표시하고, 참여자 수와 근거 수는 원자데이터 시트를 참조하는 수식으로 자동 계산했습니다. 인터뷰를 추가하거나 타워를 옮겨도 집계가 바로 갱신돼, 인터뷰 수가 늘어나도 손으로 다시 셀 필요가 없습니다.",
-    tools:["Excel"]
-  },{
-    x:1139,y:284,w:709,h:646,
-    kicker:"반복 문제 찾기",
-    title:"모든 참여자에게서 반복된 5개 타워를 우선 확인",
-    body:"지하철 소음 차단, 음악 몰입, NC만 켜 두기, 돌발 위험 소리 걱정, 주변 인지 부정 평가는 참여자 전원에게서 나왔습니다. 개별 발화가 아니라 반복 빈도로 우선순위를 정할 수 있었습니다.",
-    tools:["Excel"]
-  }];
-  ns[N(6)]=[{
-    x:72,y:278,w:1776,h:560,
-    kicker:"참여자 비교",
-    title:"같은 기기, 다른 사용 동기를 차원별로 비교",
-    body:"착용 트리거·NC 기본 상태·벗게 만드는 것·주변 인지 우려 등 11개 차원으로 참여자를 나란히 놓고 비교했습니다. 그 결과 소음 차단형·음악 몰입형·혼합형이라는 서로 다른 멘탈모델이 드러났고, 이후 리크루팅 타겟을 다시 정의하는 근거가 됐습니다.",
-    tools:["생성형 AI","Excel"]
-  }];
-  ns[N(7)]=[{
-    x:72,y:233,w:1175,h:703,
-    kicker:"④ 해석",
-    title:"인사이트마다 근거 타워 ID를 연결",
-    body:"7개 인사이트에 근거 타워 ID를 붙여, 어떤 발화에서 나온 해석인지 바로 확인할 수 있게 했습니다. 탐색 단계의 해석이라 가설로 다루고, 기회 영역을 함께 정리했습니다.",
-    tools:["생성형 AI"]
-  },{
-    x:1283,y:233,w:565,h:409,
-    kicker:"다음 리서치",
-    title:"데이터 공백을 다음 질문으로",
-    body:"특정 참여자에게만 묻지 못한 질문, 일부에게서만 자발적으로 나온 주제를 찾아 다음 인터뷰 질문과 리크루팅 조건으로 정리했습니다.",
-    tools:["생성형 AI"]
-  }];
 })();
 </script>
 <script src="assets/inline-img.js"></script>
