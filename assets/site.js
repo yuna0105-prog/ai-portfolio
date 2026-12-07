@@ -355,7 +355,7 @@
     groups.forEach(function(g,gi){
       var start=n;
       var cards=indexHTML(g.list,function(p){return '#'+p.id}).replace(/>P(\d+)</g,function(m,k){return '>P'+(start+ +k)+'<'});
-      toc+=(g.title?'<h3 class="grp">'+esc(g.title)+'</h3>':'')+'<nav class="index two" aria-label="'+esc(g.title||'프로젝트 목록')+'">'+cards+'</nav>';
+      toc+=(g.title?'<h3 class="grp">'+esc(g.title)+'</h3>':'')+'<nav class="index'+(g.list.length===3?'':' two')+'" aria-label="'+esc(g.title||'프로젝트 목록')+'">'+cards+'</nav>';
       body+='<section class="group" aria-label="'+esc(g.title)+'">'+(g.title?'<div class="sechead wrap"><span class="pill">'+pad(gi+1)+'</span><h2>'+esc(g.title)+'</h2></div>':'')+
         g.list.map(function(p){return projectHTML(p,n++)}).join('')+'</section>';
     });

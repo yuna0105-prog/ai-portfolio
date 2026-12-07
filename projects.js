@@ -4,6 +4,7 @@
   tracks   : 자기소개 페이지에서 고르는 두 탭 (CX / UX)
   projects : 탭 안에 표시되는 프로젝트. 배열 순서 = 화면 순서
     slides : [PDF 페이지 번호, 캡션]  → slides/NN.webp 이미지를 사용
+             ["img:slides/이름", 캡션] → slides/이름.webp (-s, -t 포함) 사용. ai.spots 의 키도 같은 "img:…" 문자열
     period : 목차 카드에 표시되는 기간 (형식: YYYY.MM – YYYY.MM)
     subNowrap: true 면 소개 문구를 한 줄로 유지 (폭에 맞춰 글자 크기 자동 축소)
     meta   : 오른쪽 정보 패널. v 는 문자열 · 문자열 배열 · {bars:[[이름, %]]}
@@ -266,18 +267,74 @@ window.PORTFOLIO = {
       title: "on-go",
       label: "Service Planning & UX/UI",
       period: "2026.02 – 2026.03",
-      sub: "현대사회 이슈와 역사적 사건의 뉴스 양적·질적 비교 분석 서비스",
-      sum: "그동안 뉴스에서 AI는 요약·추천처럼 '어떻게 효율을 높일까?'를 위해 쓰였지만, 이런 방식은 편의성을 높이는 대신 학습의 능동성과 지식에 대한 주인의식을 떨어뜨립니다. 옛 사건과 현재 이슈를 나란히 비교하며 스스로 새로운 인사이트를 발견하도록 돕는 뉴스 서비스를 기획했습니다.",
+      sub: "현대 이슈와 과거 이슈의 비교를 통해 나만의 인사이트를 키우는 뉴스 서비스",
+      sum: "그동안 뉴스에서 AI는 요약·추천처럼 '어떻게 효율성을 높일까?'를 위해 쓰였지만, 이런 방식은 편의성을 높이는 대신 학습의 능동성을 떨어뜨립니다. AI의 분석·수집·정리 능력을 활용하면서도, 현재 이슈와 닮은 과거 사건을 직접 고르고 겹쳐 보며 자신만의 생각을 얻을 수 있는 비교 분석 뉴스 서비스를 기획하고 구현했습니다.",
       meta: [
         { k: "PERIOD", v: "2026.02 – 2026.03" },
-        { k: "TYPE", v: "개인 프로젝트" }
+        { k: "TYPE", v: "개인 프로젝트" },
+        { k: "ROLE", v: ["서비스 기획 · 디자인", "백엔드 아키텍처 설계부터 배포까지"] },
+        {
+          k: "AI TOOLS", v: "Claude Code, Figma Make AI, Figma MCP, Blender MCP",
+          ai: {
+            kicker: "AI 활용 요약",
+            title: "이미지·데이터·인터랙션 제작에 AI를 활용",
+            list: [
+              "① 이미지 제작 — Claude에 Figma MCP를 연결해 토픽 이미지 제작",
+              "② 사건 프로필 DB — 사건 자료에서 메인 문장을 추출해 비교 토픽 후보를 제공하는 라이브러리 구축",
+              "③ 인터랙션 개선 — AI와의 아이데이션으로 과거·현재를 겹쳐 보는 방식 도출",
+              "④ 3D 제작 — Claude에 Blender MCP를 연결해 타임라인 나선판 수정·제작"
+            ]
+          }
+        }
       ],
       slides: [
-        [30, "on-go 표지 · Problem — 뉴스에서의 AI 활용과 기존 방식의 문제점"],
-        [31, "Desk Research · Solution — 과거 사건을 통해 현재 이슈를 이해하는 방식"],
-        [32, "on-go 앱 — 01 HOME, 02 오늘의 TOPIC"],
-        [33, "on-go 앱 — 03 과거의 TOPIC, Topic Mix"]
-      ]
+        ["img:slides/ongo-v2-1", "on-go 표지 · Problem — 뉴스에서의 AI 활용과 기존 방식의 문제점"],
+        ["img:slides/ongo-v2-2", "Desk Research · Solution — 과거 사건의 패턴으로 현재를 이해하는 비교 분석 서비스"],
+        ["img:slides/ongo-v2-3", "on-go 앱 — 01 HOME, 02 오늘의 TOPIC"],
+        ["img:slides/ongo-v2-4", "on-go 앱 — 03 과거의 TOPIC, Topic MIX 열람"]
+      ],
+      ai: {
+        spots: {
+          "img:slides/ongo-v2-3": [
+            {
+              x: 490, y: 150, w: 292, h: 36,
+              kicker: "제작 도구",
+              title: "AI 도구를 연결해 앱 화면과 3D 요소 제작",
+              body: "Figma Make AI와 Claude Code, Blender 3D를 활용해 앱을 제작했습니다.",
+              tools: ["Figma Make AI", "Claude Code", "Blender 3D"]
+            }
+          ],
+          "img:slides/ongo-v2-4": [
+            {
+              x: 484, y: 484, w: 330, h: 108,
+              kicker: "① 이미지 제작",
+              title: "Claude에 Figma MCP를 연결해 토픽 이미지 제작",
+              body: "주요 토픽 이미지는 Figma AI로 생성하고, 하위 버블은 부모 이미지를, 분야 허브는 대표 이미지를 함께 쓰는 방식입니다.",
+              tools: ["Claude", "Figma MCP"]
+            },
+            {
+              x: 484, y: 618, w: 330, h: 204,
+              kicker: "② 사건 프로필 DB",
+              title: "비교할 과거 토픽 후보를 찾아주는 라이브러리 구축",
+              body: "사건 자료를 수집한 뒤 메인 문장을 추출해 사건 프로필 DB를 만들고, 이를 활용해 비교 토픽 후보를 제공합니다.",
+              list: ["프로필 항목: 계기 · 위협받는 쪽 · 쟁점 · 맞서는 방식 · 제도 반응 · 현재 단계"]
+            },
+            {
+              x: 914, y: 703, w: 326, h: 358,
+              kicker: "③ 인터랙션 개선",
+              title: "비율 변경 슬라이더 → 과거를 끌어올려 겹쳐 보기",
+              body: "두 글의 비율만 바꾸던 기존 슬라이더를 AI와의 아이데이션을 통해 발전시켜, 과거를 현재 위에 겹쳐 보는 직관적이고 흥미로운 인터랙션으로 변경했습니다."
+            },
+            {
+              x: 1290, y: 856, w: 262, h: 64,
+              kicker: "④ 3D 제작",
+              title: "Claude에 Blender MCP를 연결해 나선판 수정·제작",
+              body: "나선판을 돌려 과거와 현재의 타임라인을 비교할 수 있도록 3D 나선판을 수정·제작했습니다.",
+              tools: ["Claude", "Blender MCP"]
+            }
+          ]
+        }
+      }
     },
 
     /* ───────────── UX ───────────── */
@@ -343,30 +400,17 @@ window.PORTFOLIO = {
       label: "UX Research & Service Design",
       period: "2026.03 – 2026.04",
       sub: "어색한 모임 속 식당 선정 과정에서의 부정적 경험 해소를 위한 식당 결정 어시스트 서비스",
-      sum: "모임에서 메뉴 하나 정하기가 힘든 건, 각자의 기준은 다르지만 그것을 자연스럽게 공유할 방법이 없기 때문입니다. 인터뷰로 '의견을 낸 뒤 닥칠 상황에 대한 부담감'을 확인하고, 능동형·수동형 페르소나를 바탕으로 각자 후보지를 올리고 순위를 매겨 함께 결정하는 카카오맵 인앱 서비스를 설계했습니다.",
+      sum: "모임에서 메뉴 하나 정하기가 힘든 건, 각자의 기준이 다름에도 그것을 자연스럽게 공유할 방법이 없기 때문입니다. 유저 인터뷰를 AI로 정리해 멘탈모델을 만들고, 이를 바탕으로 카카오맵 인앱 서비스의 1차 와이어프레임을 도출했습니다. 이후 멘탈모델과 1차 MVP의 정합도를 기능별로 검사해 사용자 경험을 개선하고, 바이브코딩으로 작동하는 MVP까지 제작했습니다.",
       meta: [
         { k: "PERIOD", v: "2026.03 – 2026.04" },
         { k: "COURSE", v: "26-1 Product UX (Midterm PT)" },
         { k: "TEAM", v: "장유나, 김지호, 임다미" }
       ],
       slides: [
-        [57, "WEEAT 위잇 표지 — 우리 회식, 더 이상 어색하지 않을지도?"],
-        [58, "Contents"],
-        [59, "Background — 메뉴 하나 정하는 게 왜 이렇게 힘들까?"],
-        [60, "Interview — 의견 제시 후 닥칠 상황에 대한 부담감"],
-        [61, "Problem — 모임의 규모와 어색한 사이로 인한 문제, Needs"],
-        [62, "Persona — 의견을 선제시하는 능동형 (Proposer)"],
-        [63, "Persona — 의견을 따르는 수동형 (Follower)"],
-        [64, "User Journey Map — 결정 과정을 능동적으로 주도하는 편"],
-        [65, "User Journey Map — 결정 과정에 수동적으로 참여하는 편"],
-        [66, "Solution — 카카오맵 인앱 서비스, 식당 결정 어시스트"],
-        [67, "Storyboard 1·2 — 어색한 식사 자리, 위잇으로 어색하지 않게 식당 정하기"],
-        [68, "Storyboard 3 — 모임을 만들고 코드를 공유하기"],
-        [69, "Storyboard 4 — 다양한 후보지 업로드"],
-        [70, "Storyboard 5 — 후보지 등록 완료! 각자 순위 정하기"],
-        [71, "Storyboard 6 — 밥 먹으러 출발! 아이스브레이킹은 덤"],
-        [72, "Lo-fi Prototype"],
-        [73, "Lo-fi Prototype"]
+        ["img:slides/weeat-v2-1", "WE-EAT 위잇 — 문제 정의, User Interview와 AI 멘탈모델 제작"],
+        ["img:slides/weeat-v2-2", "Solution · Wireframe — 멘탈모델 기반 1차 와이어프레임 도출"],
+        ["img:slides/weeat-v2-3", "Prototype — 멘탈모델 기반 MVP와의 정합도 도출 및 개선"],
+        ["img:slides/weeat-v2-4", "MVP — 바이브코딩을 활용해 작동하는 MVP 제작"]
       ]
     }
   ]

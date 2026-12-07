@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Yuna Jang Portfolio</title>
-<meta name="description" content="장유나 포트폴리오 — GRAP, 이음터, We-eat, Drive my sound">
+<meta name="description" content="장유나 포트폴리오 — 이음터, grap, We-eat, on-go, Drive my sound">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600&family=Noto+Sans+KR:wght@300;400;600;700&display=swap">
@@ -87,7 +87,7 @@
 <header class="bar">
   <div class="wrap">
     <a class="mark" href="#top">Yuna Jang</a>
-    <nav aria-label="프로젝트"><a href="#grap">grap</a><a href="#eumteo">이음터</a><a href="#weeat">We-eat</a><a href="#pv5">Drive my sound</a></nav>
+    <nav aria-label="프로젝트"><a href="#eumteo">이음터</a><a href="#grap">grap</a><a href="#weeat">We-eat</a><a href="#ongo">on-go</a><a href="#pv5">Drive my sound</a></nav>
   </div>
 </header>
 
@@ -148,8 +148,8 @@ window.SITE = {
   aiPerPage: true,   // AI 활용 내역이 있는 페이지에서만 버튼 활성화 + 안내 문구
   aiLightbox: true,  // '크게 보기'에서도 AI 활용 과정 보기
   groups: [
-    { title: "UX / Service", projects: ["grap", "eumteo"] },
-    { title: "AI 활용 능력", projects: ["weeat", "pv5"] }
+    { title: "UX / 서비스 기획", projects: ["eumteo", "grap"] },
+    { title: "AI 활용 / 서비스 기획", projects: ["weeat", "ongo", "pv5"] }
   ]
 };
 // 지원용에서만 바꾸는 내용 (projects.js 원본·전체 버전에는 영향 없음)
@@ -170,74 +170,67 @@ window.SITE = {
   weeat.meta.push({k:"MY PART",v:{bars:[["UX research",33],["AI mental model",100],["Wireframe",60]]},
     ai:{
       kicker:"AI 활용 요약",
-      title:"인터뷰 멘탈모델 정리와 와이어프레임 정합도 검증에 AI를 활용",
+      title:"멘탈모델 제작부터 정합도 검사, MVP 제작까지 AI를 활용",
       list:[
-        "① 멘탈모델 정리 — 인터뷰를 인지공간별 '행동기능-행동-감정-인용구-니즈'와 의견 제시 능동성(상/중/하)으로 엑셀 정리",
-        "② 정합도 검증 — AI에 정합도 검사관 페르소나를 부여해 와이어프레임 기능별 정합성 점수(1-10)·긍정/비판·리스크·개선 제언 산출"
+        "① 멘탈모델 제작 — 인터뷰 전문을 AI에 제공하고, 직접 설계한 멘탈모델 프레임으로 정리·분석",
+        "② 와이어프레임 — Figma Make AI를 활용해 1차 와이어프레임 제작",
+        "③ 정합도 검사 — 멘탈모델과 1차 MVP의 정합도를 기능별로 도출해 개선 (43% → 95%)",
+        "④ 바이브코딩 — Claude Code로 디자인 시스템 토큰을 추출하고 작동하는 MVP 제작"
       ]
     }});
 
-  // We-eat AI 활용 과정 보기 — 하이라이트 영역 (PDF 페이지 번호: 1920×1080 기준 좌표)
-  var W_INT="slides/weeat-ai-interview.webp",W_FIT="slides/weeat-ai-fit.webp";
+  // We-eat AI 활용 과정 보기 — 하이라이트 영역 (슬라이드 이름: 1920×1080 기준 좌표)
   weeat.ai={spots:{
-    60:[{
-      x:275,y:348,w:1370,h:276,
-      kicker:"① 멘탈모델 정리",
-      title:"인터뷰를 AI로 구조화해 Pain Point 도출",
-      body:"인터뷰 내용을 AI로 엑셀에 정리했습니다. 모임 생성 → 후보 탐색 → 후보지 제안 및 의견 제시 → 논의 → 결정 → 실행의 인지공간별로 '행동기능-행동-감정-인용구-니즈'를 나누고, 단계마다 의견 제시 능동성(상/중/하)을 표시해 '의견 제시 후 닥칠 상황에 대한 부담감'이라는 핵심 Pain Point를 근거 인용구와 함께 찾았습니다.",
-      img:W_INT, imgAlt:"인터뷰를 인지공간별 행동기능-행동-감정-인용구-니즈로 정리한 엑셀 표",
-      tools:["AI 인터뷰 정리","Excel"]
+    "img:slides/weeat-v2-1":[{
+      x:1180,y:50,w:696,h:984,
+      kicker:"① 멘탈모델 제작",
+      title:"유저 인터뷰를 AI로 구조화해 멘탈모델 제작",
+      body:"유저 인터뷰 전문을 텍스트화해 ChatGPT에 제공하고, '인지공간-행동기능-행동-생각/감정-인용구-니즈' 구조의 멘탈모델 프레임을 설계해 정리·분석했습니다. 수작업 검수와 정리도 병행했습니다.",
+      img:"slides/weeat-ai-interview.webp", imgAlt:"인터뷰를 인지공간별 행동기능-행동-감정-인용구-니즈로 정리한 엑셀 표",
+      note:"효과: 멘탈모델 제작 시간을 50% 줄이고, 데이터베이스화해 이후 와이어프레임과의 정합도 도출과 서비스 검증에 활용",
+      tools:["ChatGPT"]
     }],
-    61:[{
-      x:888,y:328,w:912,h:496,
-      kicker:"① 멘탈모델 정리 → Needs",
-      title:"정리된 니즈를 바탕으로 Needs 정의",
+    "img:slides/weeat-v2-2":[{
+      x:738,y:132,w:1170,h:936,
+      kicker:"② 와이어프레임",
+      title:"Figma Make AI로 1차 와이어프레임 제작",
+      body:"멘탈모델을 바탕으로 입맛 카드 등록 → 모임 생성 → 후보지 등록 → 순위 정하기 → 아이스브레이킹으로 이어지는 1차 와이어프레임을 만들었습니다.",
+      tools:["Figma Make AI"]
+    }],
+    "img:slides/weeat-v2-3":[{
+      x:20,y:125,w:462,h:735,
+      kicker:"③ 정합도 검사",
+      title:"멘탈모델과 1차 MVP의 정합도를 기능별로 도출",
+      body:"만들어 둔 멘탈모델 파일을 참고해 6개 플로우가 Needs를 얼마나 해결하는지 1 / 0.5 / 0점으로 평가했습니다. 개선 후 전체 정합도는 43%(9.5/22점)에서 95%(21/22점)로 높아졌습니다.",
       list:[
-        "후보 탐색 — 각자의 수용 가능한 가격대·웨이팅·좌석 형태를 미리 파악하는 필터",
-        "후보지 제안 — 직접 묻지 않고도 불호 메뉴를 파악해 선택지를 좁혀주는 프로필/태그",
-        "실행 — 파악된 취향이 오프라인 만남의 아이스브레이킹 소재로 이어지는 연결고리"
+        "어긋난 지점 1 — 사용자 대부분의 능동성이 '하'인데, 1차는 적극적인 참여를 전제로 설계됨",
+        "어긋난 지점 2 — 가격대·불호를 입력받지만 탐색과 결정에 거의 반영되지 않음"
       ],
-      tools:["AI 인터뷰 정리"]
-    }],
-    67:[{
-      x:1418,y:128,w:362,h:780,
-      kicker:"② 정합도 검증 · 4/10점",
-      title:"입맛 카드 (알러지, 맵기, 가격대 사전 입력)",
-      body:"어색한 사이에서 직접 묻기 힘든 식사 성향을 미리 파악하려는 의도는 좋았지만, 지도 앱에서 방을 파고 카드를 입력하는 과정 자체가 무겁다는 평가를 받았습니다.",
-      note:"리스크: 대학생의 가격대는 상대적이라(선배가 살 때 vs 더치페이) 고정값 필터링 시 좋은 식당이 빠질 수 있음 → 개선 제언: 카카오톡 단톡방 투표 연동, 단발성 URL 링크 공유로 경량화",
-      img:W_FIT, imgAlt:"와이어프레임 기능별 정합성 점수와 개선 제언을 정리한 표",
-      tools:["AI 정합도 검사관","Excel"]
-    }],
-    69:[{
-      x:1180,y:232,w:292,h:620,
-      kicker:"② 정합도 검증 · 7/10점",
-      title:"AI 조언 (테이블바형 좌석, 피크타임 웨이팅 경고)",
-      body:"다수결 모임에서 대화하기 힘든 좌석·웨이팅 같은 환경적 Pain Point를 잘 짚었고, 카카오맵 본연의 장소 데이터 활용과 가장 잘 맞닿아 있다는 평가로 가장 높은 점수를 받았습니다.",
-      note:"리스크: 모든 식당의 조언을 일일이 눌러봐야 하면 피로도 증가 → 개선 제언: 별도 페이지 없이 장소 핀에 '다수결 추천/비추천' 배지를 바로 노출",
-      tools:["AI 정합도 검사관"]
+      tools:["AI 정합도 검사"]
     },{
-      x:1535,y:232,w:292,h:620,
-      kicker:"② 정합도 검증 · 5/10점",
-      title:"시스템 알림 (일식을 못 먹는 멤버가 있어요)",
-      body:"거절의 부담을 덜고 싶은 사용자 대신 시스템이 악역을 맡아준다는 점은 효과적이지만, 오프라인의 사회적 역학을 간과했다는 평가를 받았습니다.",
-      note:"리스크: '누가 일식 못 먹어?'라는 색출, 제안한 사람이 무안해지는 역효과 → 개선 제언: 등록 제한 대신 '멤버들의 취향 교집합과 거리가 있어요' 수준의 부드러운 힌트로 완화",
-      tools:["AI 정합도 검사관"]
+      x:535,y:118,w:1365,h:945,
+      kicker:"③ 정합도 검사 → 개선",
+      title:"검사 결과를 반영한 AS-IS / TO-BE",
+      list:[
+        "Home·모임 생성 — 초대 코드로 참여하는 플로우, '입맛카드 작성하고 시작하기' 버튼 추가",
+        "입맛카드 — 최근 3일 내 먹은 음식 추가, 대표적 선택지 미리 제공",
+        "후보지 등록 — 모임원 입맛 요약 카드, AI에게 후보지 추천을 맡기는 기능 추가",
+        "아이스브레이킹 — 식사 양과 대화 카드를 담은 오늘의 식사 가이드 추가"
+      ],
+      tools:["바이브코딩"]
     }],
-    70:[{
-      x:1535,y:232,w:292,h:620,
-      kicker:"② 정합도 검증 · 5/10점",
-      title:"순위 취합 및 PASS권 (의견 내기 회피)",
-      body:"아무 의견도 내고 싶지 않은 타겟의 심리를 'PASS권'으로 영리하게 캐치했지만, 어색한 사이일수록 모두가 책임을 피하려는 '방관자 효과'가 커질 수 있다는 평가를 받았습니다.",
-      note:"리스크: 전원이 PASS권을 쓰면 무한 대기, AI가 정한 곳이 맛없으면 서비스 탓 → 개선 제언: PASS권 사용 시 '나머지 멤버 결정에 따름', '시간 초과 시 1위 자동 확정' 같은 강제 룰",
-      tools:["AI 정합도 검사관"]
-    }],
-    71:[{
-      x:1535,y:232,w:292,h:848,
-      kicker:"② 정합도 검증 · 3/10점",
-      title:"아이스브레이킹 Time! (캐릭터, 궁합, 깜짝 퀴즈)",
-      body:"어색한 공기를 깨려는 부가 가치 시도였지만, 인터뷰에서 말한 스몰토크는 '자연스러운 대화'를 뜻했고 밥을 기다리며 각자 퀴즈를 푸는 상황은 부자연스럽다는 평가로 가장 낮은 점수를 받았습니다.",
-      note:"리스크: 20대 대학생에게 '작위적이고 오글거리는' 경험으로 낙인찍혀 재사용률 하락 → 개선 제언: 인앱 퀴즈 대신 카톡 공유 시 '오늘의 대화 치트키' 한 줄 첨부",
-      tools:["AI 정합도 검사관"]
+    "img:slides/weeat-v2-4":[{
+      x:1365,y:200,w:510,h:600,
+      kicker:"④ 바이브코딩 · 디자인 시스템",
+      title:"디자인 시스템을 추출해 재사용 가능한 코드로 정리",
+      body:"화면 이미지에서 폰트·컬러·라운드·패딩 등의 디자인 토큰을 추출하고 컴포넌트 종류별로 코드화해, 이후 모든 화면 제작 명령에서 재활용할 수 있도록 했습니다.",
+      tools:["Claude Code","VS Code"]
+    },{
+      x:1365,y:832,w:510,h:150,
+      kicker:"④ 바이브코딩 · 프로토타입",
+      title:"1차 와이어프레임을 작동하는 HTML로 제작",
+      body:"1차 와이어프레임을 로컬 서버에서 작동하는 HTML로 만들고, 정리해 둔 디자인 시스템을 기반으로 UI를 수정했습니다. 이후 수정사항도 같은 HTML에 계속 업데이트할 수 있게 했습니다.",
+      tools:["Claude Code","HTML / CSS / JS"]
     }]
   }};
   // 이음터 현장 사진 (슬라이드 박스 상단 'DC' 탭)
